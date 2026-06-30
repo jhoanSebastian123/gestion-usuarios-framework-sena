@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="https://thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>SENA - Gestión de Usuarios (Framework)</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background-color: #f4f6f9; color: #333; }
+        h1, h2 { color: #2c3e50; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        form { background: #ecf0f1; padding: 20px; border-radius: 6px; margin-bottom: 30px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input, select { width: 100%; padding: 8px; border: 1px solid #bdc3c7; border-radius: 4px; box-sizing: border-radius; }
+        button { background-color: #27ae60; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        button:hover { background-color: #219150; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #34495e; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Módulo de Gestión de Usuarios (Spring Boot)</h1>
+    <hr>
+
+    <!-- FORMULARIO DE CAPTURA ASOCIADO AL METODO POST DEL CONTROLADOR -->
+    <h2>Registrar Nuevo Usuario</h2>
+    <form th:action="@{/usuarios/registrar}" th:object="${usuarioFormulario}" method="post">
+        <div class="form-group">
+            <label for="nombre">Nombre Completo:</label>
+            <input type="text" id="nombre" th:field="*{nombreCompleto}" placeholder="Ej: Jhoan Sebastian Suarez" required />
+        </div>
+        
+        <div class="form-group">
+            <label for="correo">Correo Electrónico:</label>
+            <input type="email" id="correo" th:field="*{correoElectronico}" placeholder="Ej: jhoan@sena.edu.co" required />
+        </div>
+        
+        <div class="form-group">
+            <label for="rol">Rol en el Sistema:</label>
+            <select id="rol" th:field="*{rolSistema}">
+                <option value="Administrador">Administrador</option>
+                <option value="Desarrollador">Desarrollador</option>
+                <option value="Instructor">Instructor</option>
+                <option value="Aprendiz">Aprendiz</option>
+            </select>
+        </div>
+        
+        <button type="submit">Guardar Registro en Framework</button>
+    </form>
+
+    <!-- TABLA QUE ITERA DINÁMICAMENTE LA COLECCIÓN ENVIADA DESDE EL METODO GET -->
+    <h2>Usuarios Activos en el Sistema</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre Completo</th>
+                <th>Correo Electrónico</th>
+                <th>Rol Asignado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- th:each funciona como un bucle for de java, pintando una fila por cada usuario -->
+            <tr th:each="usuario : ${listaUsuarios}">
+                <td th:text="${usuario.id}">1</td>
+                <td th:text="${usuario.nombreCompleto}">Nombre Ficticio</td>
+                <td th:text="${usuario.correoElectronico}">correo@ficticio.com</td>
+                <td th:text="${usuario.rolSistema}">Rol</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
